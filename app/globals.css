@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply bg-bg text-ink;
+    font-family: Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold transition active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white shadow-lg shadow-brand/30 hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn bg-surface text-ink border border-line hover:bg-line;
+  }
+  .card {
+    @apply rounded-2xl bg-surface border border-line;
+  }
+  .input {
+    @apply w-full rounded-xl bg-surface border border-line px-4 py-3 text-ink placeholder:text-sub focus:border-brand focus:outline-none;
+  }
+  .label {
+    @apply text-sm font-medium text-sub mb-1 block;
+  }
+  .pill {
+    @apply inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink;
+  }
+}
+
+/* Leaflet overrides for dark mode */
+.leaflet-container {
+  background: #0b0b10 !important;
+  font-family: Inter, system-ui, sans-serif;
+}
+.leaflet-tile {
+  filter: brightness(0.7) saturate(0.9) hue-rotate(-10deg);
+}
+.leaflet-control-attribution {
+  background: rgba(21, 21, 29, 0.8) !important;
+  color: #a1a1aa !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a {
+  color: #ff6a3d !important;
+}
